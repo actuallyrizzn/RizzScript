@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## 3.0.0 - 2026-12-29
+## 3.0.0 - 2026-12-30
 
 A rewrite of the app around the same workflow.
 
@@ -41,7 +41,7 @@ A rewrite of the app around the same workflow.
 
 ### Security
 
-- Removed a `config.json` containing API keys. The keys remain in the git history and must be revoked.
+- Removed API keys and old builds from the repository and its history. The keys have been replaced. Clones made before 3.0.0 should be deleted and cloned again.
 
 ## 2.0.0 - 2025-02-08
 
