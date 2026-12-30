@@ -429,6 +429,11 @@ def test_main_starts_the_app(
     monkeypatch.setattr(QApplication, "exec", lambda *_a: 0)
     monkeypatch.chdir(tmp_path)
     assert __main__.main() == 0
+    quits: list[object] = []
+    monkeypatch.setattr(__main__.QTimer, "singleShot", lambda _ms, slot: quits.append(slot))
+    monkeypatch.setattr("sys.argv", ["rizzscript", "--check"])
+    assert __main__.main() == 0
+    assert quits == [qapp.quit]
     assert theme.script_font().family() == "Courier Prime"
     theme.use(qapp, theme.DARK)
     assert theme.current() is theme.DARK

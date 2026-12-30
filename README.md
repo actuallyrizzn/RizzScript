@@ -17,7 +17,7 @@ rizzscript
 
 If you prefer pip, use Python 3.10 or newer: `pip install git+https://github.com/actuallyrizzn/RizzScript`.
 
-When a version has a ready-made executable, it is on the [Releases page](https://github.com/actuallyrizzn/RizzScript/releases).
+On Windows or Linux you can instead download a ready-made executable from the [latest release](https://github.com/actuallyrizzn/RizzScript/releases/latest). It isn't code-signed, so Windows may warn you the first time: choose **More info**, then **Run anyway**.
 
 ## Use it
 

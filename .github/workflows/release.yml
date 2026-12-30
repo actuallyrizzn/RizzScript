@@ -1,9 +1,12 @@
-# Pushing a tag such as v3.0.0 builds the executables and drafts a GitHub Release.
+# Pushing a tag such as v3.0.0 builds the executables, checks that they start and publishes
+# a GitHub Release. Changes to the packaging on main are built and checked, but not released.
 name: Release
 
 on:
   push:
     tags: ["v*"]
+    branches: [main]
+    paths: [packaging/**, .github/workflows/release.yml]
 
 permissions:
   contents: read
@@ -31,6 +34,12 @@ jobs:
       - run: uv run --group build pyinstaller packaging/rizzscript.spec
       - run: mv "dist/${{ matrix.built }}" "${{ matrix.name }}"
         shell: bash
+      - name: Check that the executable starts
+        run: chmod +x "./${{ matrix.name }}" && "./${{ matrix.name }}" --check
+        shell: bash
+        timeout-minutes: 3
+        env:
+          QT_QPA_PLATFORM: ${{ runner.os == 'Linux' && 'offscreen' || 'windows' }}
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
@@ -38,14 +47,20 @@ jobs:
 
   release:
     needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           path: files
           merge-multiple: true
-      - run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --draft --generate-notes
+      - name: Take the release notes from the changelog
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{on=($2==v); next} on' CHANGELOG.md > notes.md
+          grep -q . notes.md
+      - run: gh release create "$GITHUB_REF_NAME" files/* --verify-tag --title "RizzScript ${GITHUB_REF_NAME#v}" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

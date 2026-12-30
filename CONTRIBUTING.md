@@ -50,6 +50,6 @@ Things to keep:
 
 1. Update the version in `pyproject.toml` and `src/rizzscript/__init__.py`, and add an entry to `CHANGELOG.md`.
 2. Push a tag such as `v3.0.0`.
-3. The Release workflow builds Windows and Linux executables into a **draft** release. Test them, then publish it.
+3. The Release workflow builds the Windows and Linux executables, checks that they start, and publishes them with that changelog entry as the notes.
 
-To build one yourself: `uv run --group build pyinstaller packaging/rizzscript.spec`. It ends up in `dist/`, which git ignores.
+To build one yourself: `uv run --group build pyinstaller packaging/rizzscript.spec`. It ends up in `dist/`, which git ignores. Run it with `--check` to open the window and quit, which proves that it starts.
