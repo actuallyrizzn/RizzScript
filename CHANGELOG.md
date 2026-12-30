@@ -1,160 +1,53 @@
 # Changelog
 
-All notable changes to RizzScript will be documented in this file.
+This project follows [Semantic Versioning](https://semver.org/).
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## 3.0.0 - 2026-12-29
 
-## [Unreleased]
-
-### Added
-- Comprehensive documentation suite
-- API setup guide
-- Contributing guidelines
-- Requirements.txt for dependency management
-
-## [2.0.0] - 2024
+A rewrite of the app around the same workflow.
 
 ### Added
-- **Complete PyQt5 Rewrite**: Migrated from tkinter to PyQt5 for modern UI
-- **AI-Powered Speaker Identification**: OpenAI integration for intelligent speaker mapping
-- **Professional Text Editor**: Fixed-width font, advanced editing features
-- **Dynamic Timestamp Management**: Toggle timestamps on/off with precise formatting
-- **Asynchronous Processing**: Non-blocking UI during transcription and AI processing
-- **Interactive Progress Logging**: Real-time feedback during AI analysis
-- **Advanced Speaker Mapping Panel**: User-friendly interface for speaker name assignment
-- **Candidate Name Suggestions**: Accept user-provided names for better AI mapping
-- **Contextual Analysis**: Sophisticated AI prompts for speaker identification
-- **Professional Menu System**: Standard file operations and editing tools
-- **Search and Replace Functionality**: Powerful text manipulation tools
-- **Word Wrap Controls**: Toggle word wrapping for better text viewing
-- **Status Bar with Progress**: Real-time status updates and progress indicators
-- **Secure Configuration Management**: Local storage of API keys in config.json
-- **Error Handling**: Comprehensive exception management and user feedback
-- **Keyboard Shortcuts**: Standard shortcuts for copy, cut, paste, save operations
-- **Dockable Speaker Panel**: Flexible UI layout with movable panels
-- **Settings Dialog**: Easy API key configuration interface
-- **File Save/Load**: Export transcripts as text files
+
+- A timeline of who spoke when. Click it to move through the transcript.
+- Drag and drop, and more file types, including M4A, FLAC and MP4.
+- Cancel for transcription and for name suggestions.
+- A reason beside each suggested name.
+- Change the speaker of a turn from the right-click menu.
+- Find with next, previous and match case. Replace all can be undone.
+- A warning before closing or replacing an unsaved transcript.
+- Dark mode, following the system.
+- Automated tests, CI on three systems, and a release build.
 
 ### Changed
-- **Complete UI Overhaul**: Modern PyQt5 interface replacing tkinter
-- **Enhanced Audio Processing**: Improved AssemblyAI integration with better error handling
-- **Improved User Experience**: More intuitive workflow and better visual feedback
-- **Better Thread Management**: Robust background processing with proper cleanup
-- **Enhanced Speaker Detection**: More accurate speaker separation and labeling
 
-### Technical Improvements
-- **Modular Architecture**: Clean separation of concerns with dedicated classes
-- **Better Exception Handling**: Graceful error recovery and user notifications
-- **Improved Memory Management**: Efficient handling of large audio files
-- **Enhanced API Integration**: Robust error handling for external services
-- **Cross-Platform Compatibility**: Better support for Windows, macOS, and Linux
+- Names and timestamps are shown in the margin instead of being part of the text.
+- Suggestions fill in empty names only.
+- Suggestions use OpenAI's Responses API, and the model can be changed in Settings.
+- Errors appear in the window with a way to fix them, instead of in pop-ups.
+- Settings moved to the user's config directory. An existing `config.json` in the working directory is still read.
+- Moved from PyQt5 to PySide6. Python 3.10 or newer is required.
+
+### Fixed
+
+- Suggesting names failed every time with the required version of the OpenAI library, and the model it asked for has since been retired.
+- Turning timestamps on or off discarded edits and speaker names.
+- Applying names also replaced matching words inside people's speech.
+- Saving could fail on Windows when the text had characters outside the system's code page.
+
+### Removed
+
+- The analysis log, which showed scripted messages that had nothing to do with the recording.
+- Build output, executables and the version 1 source from the repository.
 
 ### Security
-- **API Key Protection**: Secure local storage and .gitignore protection
-- **Input Validation**: Proper validation of user inputs and API responses
-- **Error Message Sanitization**: Safe error reporting without exposing sensitive data
 
-## [1.0.0] - Previous Version
+- Removed a `config.json` containing API keys. The keys remain in the git history and must be revoked.
 
-### Added
-- **Basic Transcription**: AssemblyAI integration for speech-to-text
-- **Speaker Diarization**: Basic speaker separation
-- **Simple UI**: tkinter-based interface
-- **File Operations**: Basic audio file loading and text saving
-- **Configuration**: Basic API key management
+## 2.0.0 - 2025-02-08
 
-### Features
-- Audio file transcription (MP3, WAV, OGG)
-- Speaker separation and labeling
-- Basic text editing
-- Progress bar for transcription
-- Simple settings dialog
+- Moved from tkinter to PyQt5.
+- Added speaker name suggestions, timestamps, and search and replace.
 
----
+## 1.0.0 - 2024-12-20
 
-## Version History Summary
-
-| Version | Release Date | Key Features |
-|---------|-------------|--------------|
-| 2.0.0   | 2024        | PyQt5 rewrite, AI speaker mapping, advanced UI |
-| 1.0.0   | Previous    | Basic transcription, tkinter UI, speaker diarization |
-
----
-
-## Future Roadmap
-
-### Planned Features (v2.1.0)
-- **Audio Format Conversion**: Built-in support for additional formats
-- **Batch Processing**: Process multiple files simultaneously
-- **Export Options**: Multiple output formats (JSON, SRT, VTT)
-- **Advanced Search**: Regex support in search functionality
-- **Themes**: Dark mode and custom UI themes
-
-### Planned Features (v2.2.0)
-- **Cloud Storage Integration**: Direct save to cloud services
-- **Collaboration Features**: Share and collaborate on transcripts
-- **Advanced AI Features**: Summary generation, key point extraction
-- **Performance Optimization**: Faster processing for large files
-- **Plugin System**: Extensible architecture for custom features
-
-### Long-term Goals (v3.0.0)
-- **Real-time Transcription**: Live audio processing
-- **Multi-language Support**: International language support
-- **Advanced Analytics**: Speaker statistics and analysis
-- **API Server Mode**: Use RizzScript as a transcription service
-- **Machine Learning**: Custom speaker identification models
-
----
-
-## Migration Guide
-
-### Upgrading from v1.0.0 to v2.0.0
-
-1. **New Dependencies**: Install PyQt5 and OpenAI packages
-   ```bash
-   pip install pyqt5 openai
-   ```
-
-2. **Configuration Changes**: 
-   - Old config files are not compatible
-   - Reconfigure API keys in the new settings dialog
-
-3. **UI Changes**:
-   - Complete interface redesign
-   - New speaker mapping workflow
-   - Enhanced editing features
-
-4. **New Features Available**:
-   - AI-powered speaker identification
-   - Dynamic timestamp management
-   - Advanced text editing tools
-
----
-
-## Support and Feedback
-
-### Reporting Issues
-- Use GitHub Issues for bug reports
-- Include version number and system information
-- Provide detailed reproduction steps
-
-### Feature Requests
-- Submit feature requests via GitHub Issues
-- Use the "enhancement" label
-- Describe use case and expected behavior
-
-### Community
-- Contribute to discussions in GitHub Issues
-- Submit pull requests for improvements
-- Help improve documentation
-
-### Contact
-- **Developer**: Mark Rizzn Hopkins
-- **Email**: guesswho@rizzn.com
-- **Twitter**: [@rizzn](https://twitter.com/rizzn)
-- **GitHub**: [@actuallyrizzn](https://github.com/actuallyrizzn)
-
----
-
-**Note**: This changelog is maintained manually. For a complete list of changes, see the [GitHub commit history](https://github.com/actuallyrizzn/rizzscript/commits).
+- First version: transcription with separated speakers, in tkinter.

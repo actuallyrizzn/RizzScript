@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rizzscript"
+version = "3.0.0"
+description = "Desktop app that transcribes recordings, separates the speakers and helps you name them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "CC-BY-SA-4.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Mark Rizzn Hopkins" }]
+keywords = ["transcription", "diarization", "speech-to-text", "assemblyai", "pyside6"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "assemblyai>=1.12,<2",
+    "openai>=3,<4",
+    "platformdirs>=4",
+    "PySide6-Essentials>=6.8,<7",
+]
+
+[project.gui-scripts]
+rizzscript = "rizzscript.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/actuallyrizzn/RizzScript"
+Issues = "https://github.com/actuallyrizzn/RizzScript/issues"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8",
+    "pytest-cov>=6",
+    "pytest-qt>=4.4",
+    "ruff>=0.8",
+]
+build = ["pyinstaller>=6.11"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rizzscript"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+qt_api = "pyside6"
+faulthandler_timeout = 20
+filterwarnings = [
+    "error",
+    # The AssemblyAI SDK calls pydantic's v1 methods.
+    "ignore::pydantic.warnings.PydanticDeprecatedSince20",
+]
+
+[tool.coverage.run]
+source = ["rizzscript"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "PTH", "RUF"]
+allowed-confusables = ["’"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/ui-smoke/capture.py" = ["E402"]  # the platform must be set before Qt loads
+"tests/conftest.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["rizzscript"]
+mypy_path = "src"
+disallow_untyped_defs = true
+warn_unused_ignores = true
