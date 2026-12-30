@@ -8,11 +8,12 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from pathlib import Path
 
 import pytest
-from PySide6.QtWidgets import QMessageBox
+from PySide6.QtWidgets import QApplication, QMessageBox
 from pytestqt.qtbot import QtBot
 
 from rizzscript.config import Settings, save_settings
 from rizzscript.transcript import Turn
+from rizzscript.ui import theme
 from rizzscript.ui.main_window import MainWindow
 
 Choice = QMessageBox.StandardButton
@@ -22,6 +23,12 @@ Choice = QMessageBox.StandardButton
 def no_keys_in_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ASSEMBLYAI_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+
+@pytest.fixture(scope="session", autouse=True)
+def app_theme(qapp: QApplication) -> None:
+    """Load the bundled font: offscreen Qt has no system fonts on Windows."""
+    theme.install(qapp)
 
 
 @pytest.fixture
